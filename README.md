@@ -48,7 +48,7 @@ docker run -d --name static-shelf \
   -v "$PWD/pages:/pages" \
   --user "$(id -u):$(id -g)" \
   -e MASTER_PASSWORD=change-me \
-  0009000/static-shelf
+  0009000/static-shelf:1
 ```
 
 Your page is at <http://localhost:8080/hello>. The dashboard is at <http://localhost:8080> and opens with the master password.
@@ -58,7 +58,7 @@ Your page is at <http://localhost:8080/hello>. The dashboard is at <http://local
 ```yaml
 services:
   static-shelf:
-    image: 0009000/static-shelf:latest
+    image: 0009000/static-shelf:1
     restart: unless-stopped
     user: "1000:1000" # the owner of ./pages
     environment:
@@ -146,6 +146,17 @@ A few things cannot work this way:
 | `DATA_DIR` | `$PAGES_DIR/.shelf` | Where page passwords (hashed) and the session key are kept |
 | `LISTEN_ADDR` | `:8080` | Address to listen on |
 
+## Versions
+
+Releases follow [semantic versioning](https://semver.org). Pick the tag by how much you want to change on its own when you pull:
+
+| Tag | You get |
+| --- | --- |
+| `1.0.0` | Exactly this release, forever |
+| `1.0` | Fixes only |
+| `1` | Fixes and new features, nothing that breaks your setup |
+| `latest` | The current state of `main`, including unreleased changes |
+
 ## Good to know
 
 **Permissions.** The container needs write access to the pages folder. Run it as the folder's owner with `--user` or `user:`.
@@ -179,7 +190,7 @@ internal/server     HTTP: serving pages, sessions, dashboard API
 internal/server/web the dashboard itself
 ```
 
-Every push to `main` is tested and published to Docker Hub as `latest` for `amd64` and `arm64`. A tag like `v1.2.3` also publishes `1.2.3` and `1.2`.
+Every push to `main` is tested and published to Docker Hub as `latest` for `amd64` and `arm64`. A Git tag like `v1.2.3` publishes `1.2.3`, `1.2` and `1`.
 
 ## License
 

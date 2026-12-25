@@ -7,7 +7,7 @@
 
 services:
   static-shelf:
-    image: 0009000/static-shelf:latest
+    image: 0009000/static-shelf:1
     container_name: static-shelf
     restart: unless-stopped
     user: "1000:1000" # the owner of ./pages, see `id -u` and `id -g`
