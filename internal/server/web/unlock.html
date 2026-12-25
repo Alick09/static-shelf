@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password required</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/-/assets/base.css">
+</head>
+<body class="gate">
+  <main>
+    <h1>{{.Page}}</h1>
+    <p>This page is protected. Enter its password to continue.</p>
+    <form method="post" action="/-/unlock">
+      <input type="hidden" name="page" value="{{.Page}}">
+      <input type="hidden" name="next" value="{{.Next}}">
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" autocomplete="current-password" required autofocus>
+      </label>
+      {{with .Error}}<p class="error" role="alert">{{.}}</p>{{end}}
+      <button class="button primary">Open page</button>
+    </form>
+  </main>
+</body>
+</html>

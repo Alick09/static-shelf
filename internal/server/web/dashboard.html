@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Shelf</title>
+  <link rel="icon" href="/-/assets/favicon.svg">
+  <link rel="stylesheet" href="/-/assets/base.css">
+  <link rel="stylesheet" href="/-/assets/dashboard.css">
+  <script src="/-/assets/dashboard.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="/-/assets/favicon.svg" alt="" width="32" height="32">
+    <h1>Static Shelf</h1>
+    <button class="button" id="sign-out">Sign out</button>
+  </header>
+
+  <div class="wall">
+    <div class="shelf" id="shelf"></div>
+  </div>
+
+  <main class="content">
+    <div class="bar">
+      <h2 id="summary"></h2>
+      <input type="search" id="search" placeholder="Find a page" aria-label="Find a page" hidden>
+      <button class="button primary" id="add-page">Add page</button>
+    </div>
+    <p class="empty" id="empty" hidden>The shelf is empty. Drop a folder with an index.html anywhere on this screen, or press “Add page”.</p>
+    <p class="empty" id="no-match" hidden>No page has this in its name.</p>
+    <ul class="pages" id="pages"></ul>
+  </main>
+
+  <dialog class="drawer" id="page-dialog" aria-labelledby="page-title">
+    <header>
+      <h2 id="page-title"></h2>
+      <button class="button" data-close>Close</button>
+    </header>
+    <div class="actions">
+      <a class="button primary" id="page-open" target="_blank" rel="noopener">Open page</a>
+      <button class="button" id="page-copy">Copy link</button>
+    </div>
+    <p class="notice" id="page-no-index" hidden>This page has no index.html, so its address answers “not found”.</p>
+    <section>
+      <h3>Access</h3>
+      <p id="page-access"></p>
+      <div class="actions">
+        <button class="button" id="password-set"></button>
+        <button class="button" id="password-remove">Remove password</button>
+      </div>
+    </section>
+    <section>
+      <h3>Files</h3>
+      <div class="actions">
+        <button class="button" id="files-add">Add or update files</button>
+        <button class="button" id="files-replace">Replace everything</button>
+      </div>
+      <input type="search" id="files-search" placeholder="Find a file" aria-label="Find a file" hidden>
+      <ul class="files" id="files"></ul>
+      <p class="more" id="files-more" hidden></p>
+    </section>
+    <section>
+      <h3>Page</h3>
+      <div class="actions">
+        <button class="button" id="page-rename">Rename page</button>
+        <button class="button danger" id="page-delete">Delete page</button>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog class="sheet" id="upload-dialog" aria-labelledby="upload-title">
+    <form id="upload-form">
+      <h2 id="upload-title"></h2>
+      <p id="upload-hint"></p>
+      <div class="drop" id="drop">
+        <p id="drop-text"></p>
+        <div class="actions">
+          <button type="button" class="button" id="pick-folder">Choose folder</button>
+          <button type="button" class="button" id="pick-files">Choose files or ZIP</button>
+        </div>
+        <input type="file" id="folder-input" webkitdirectory multiple hidden>
+        <input type="file" id="files-input" multiple hidden>
+      </div>
+      <p class="notice" id="upload-no-index" hidden>There is no index.html at the top level, so the page address will answer “not found”.</p>
+      <label class="check" id="unpack-row" hidden><input type="checkbox" id="unpack" checked> Unpack the archive</label>
+      <label class="field" id="upload-name-row">
+        <span>Page address</span>
+        <span class="address"><span id="upload-host"></span><input id="upload-name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100"></span>
+      </label>
+      <label class="field" id="upload-dir-row">
+        <span>Put into folder</span>
+        <input id="upload-dir" list="dirs" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Top level">
+        <datalist id="dirs"></datalist>
+      </label>
+      <progress id="upload-progress" max="1" value="0" aria-label="Upload progress" hidden></progress>
+      <p class="error" id="upload-error" role="alert" hidden></p>
+      <div class="actions end">
+        <button type="button" class="button" data-close>Cancel</button>
+        <button class="button primary" id="upload-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="ask-dialog" aria-labelledby="ask-title">
+    <form id="ask-form">
+      <h2 id="ask-title"></h2>
+      <p id="ask-text"></p>
+      <label class="field" id="ask-row">
+        <span id="ask-label"></span>
+        <input id="ask-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <p class="error" id="ask-error" role="alert" hidden></p>
+      <div class="actions end">
+        <button type="button" class="button" data-close>Cancel</button>
+        <button class="button primary" id="ask-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" popover="manual"></div>
+</body>
+</html>

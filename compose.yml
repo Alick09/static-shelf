@@ -1,0 +1,31 @@
+# Static Shelf behind Traefik. Put these two lines into .env next to this file:
+#
+#   SHELF_DOMAIN=static.example.com
+#   MASTER_PASSWORD=a-long-random-password
+#
+# Create the pages folder first (mkdir pages), otherwise Docker creates it as root.
+
+services:
+  static-shelf:
+    image: 0009000/static-shelf:latest
+    container_name: static-shelf
+    restart: unless-stopped
+    user: "1000:1000" # the owner of ./pages, see `id -u` and `id -g`
+    environment:
+      MASTER_PASSWORD: ${MASTER_PASSWORD:?set it in .env}
+      TRUST_PROXY: "true"
+    volumes:
+      - ./pages:/pages
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.static-shelf.rule=Host(`${SHELF_DOMAIN:?set it in .env}`)
+      - traefik.http.routers.static-shelf.entrypoints=websecure
+      - traefik.http.routers.static-shelf.tls.certresolver=letsencrypt
+      - traefik.http.services.static-shelf.loadbalancer.server.port=8080
+
+networks:
+  traefik:
+    external: true
